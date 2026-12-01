@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 790" width="1120" height="790" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1120" height="790" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="560" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#0f172a">Arquitectura de Referencia C4 Nivel 2 (Contenedores y Módulos) — AgendaCore LPS</text>
+  <text x="560" y="47" text-anchor="middle" font-size="11.5" fill="#475569">Estilo Monolito Modular Multi-Tenant · 3 Contenedores principales + 1 Sistema Externo · Mapeo explícito de VP1–VP6 y restricciones CTC</text>
+
+  <!-- Arrow marker -->
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+
+  <!-- Tier 1: Persons -->
+  <g>
+    <!-- Person 1 -->
+    <rect x="85" y="68" width="275" height="66" rx="4" fill="#1e3a5f" stroke="#0f172a" stroke-width="1.2"/>
+    <text x="222" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Cliente Final [Person]</text>
+    <text x="222" y="105" text-anchor="middle" font-size="10.3" fill="#e2e8f0">Agenda citas/mesas/cupos, ve carta QR o</text>
+    <text x="222" y="120" text-anchor="middle" font-size="10.3" fill="#e2e8f0">descarga recibo PDF / evento .ics (VP1, VP2, VP4)</text>
+
+    <!-- Person 2 -->
+    <rect x="422" y="68" width="275" height="66" rx="4" fill="#1e3a5f" stroke="#0f172a" stroke-width="1.2"/>
+    <text x="560" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Personal Operativo [Person]</text>
+    <text x="560" y="105" text-anchor="middle" font-size="10.3" fill="#e2e8f0">Médicos, estilistas, entrenadores, recepción.</text>
+    <text x="560" y="120" text-anchor="middle" font-size="10.3" fill="#e2e8f0">Gestiona agenda, check-in QR y fichas (VP1, VP6)</text>
+
+    <!-- Person 3 -->
+    <rect x="760" y="68" width="275" height="66" rx="4" fill="#1e3a5f" stroke="#0f172a" stroke-width="1.2"/>
+    <text x="897" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Administrador de Negocio [Person]</text>
+    <text x="897" y="105" text-anchor="middle" font-size="10.3" fill="#e2e8f0">Configura servicios, sedes, roles, marca</text>
+    <text x="897" y="120" text-anchor="middle" font-size="10.3" fill="#e2e8f0">visual, cupones y revisa panel resumen (VP5, VP6)</text>
+  </g>
+
+  <!-- Arrows Persons to System Boundary / SPA -->
+  <line x1="222" y1="134" x2="222" y2="208" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="229" y="160" font-size="9.5" fill="#334155">HTTPS</text>
+
+  <line x1="560" y1="134" x2="560" y2="165" stroke="#334155" stroke-width="1.4"/>
+  <line x1="897" y1="134" x2="897" y2="165" stroke="#334155" stroke-width="1.4"/>
+  <line x1="340" y1="165" x2="897" y2="165" stroke="#334155" stroke-width="1.4"/>
+  <line x1="340" y1="165" x2="340" y2="208" stroke="#334155" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="580" y="159" font-size="9.5" fill="#334155">HTTPS / Navegador Web (Panel administrativo por tenant_id)</text>
+
+  <!-- System Boundary -->
+  <rect x="35" y="178" width="1050" height="445" rx="6" fill="#f8fafc" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="52" y="198" font-size="12" font-weight="700" fill="#0f172a">AgendaCore LPS [Software System — Plataforma SaaS Multi-Tenant]</text>
+
+  <!-- Container 1: Frontend Web SPA -->
+  <rect x="55" y="212" width="375" height="248" rx="4" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.6"/>
+  <rect x="55" y="212" width="375" height="42" rx="3" fill="#334155"/>
+  <text x="242" y="230" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Frontend Web SPA [Container]</text>
+  <text x="242" y="245" text-anchor="middle" font-size="10.2" fill="#cbd5e1">Vue 3 / React + TypeScript (Single-Page Application)</text>
+
+  <!-- Internal modules in Frontend -->
+  <g font-size="10.2" fill="#0f172a">
+    <rect x="69" y="264" width="347" height="42" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="77" y="280" font-weight="700">Módulos Core UI [Obligatorios]</text>
+    <text x="77" y="296" fill="#334155">LoginYAcceso · Calendario · Catálogo · Clientes · PanelResumen</text>
+
+    <rect x="69" y="314" width="347" height="42" rx="3" fill="#ffffff" stroke="#64748b"/>
+    <text x="77" y="330" font-weight="700">Router &amp; Access Guard [VP2 — Feature Flags]</text>
+    <text x="77" y="346" fill="#334155">Flujo público ReservaRapidaSinCuenta vs. PortalConCuenta</text>
+
+    <rect x="69" y="364" width="347" height="42" rx="3" fill="#ffffff" stroke="#64748b"/>
+    <text x="77" y="380" font-weight="700">Theme Provider [VP5 — CSS Variables Runtime]</text>
+    <text x="77" y="396" fill="#334155">Aplica LogoYColores (--primary-color) y MensajeBienvenida</text>
+
+    <rect x="69" y="414" width="347" height="36" rx="3" fill="#ffffff" stroke="#64748b"/>
+    <text x="77" y="429" font-weight="700">Vistas Dinámicas [VP1, VP4, VP6]</text>
+    <text x="77" y="443" fill="#334155">Cita/Mesa/Cupo · Descarga PDF/ICS · CheckInQR · Ficha · CartaQR</text>
+  </g>
+
+  <!-- Arrow Frontend -> Backend -->
+  <line x1="430" y1="335" x2="495" y2="335" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="462" y="318" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">REST /</text>
+  <text x="462" y="329" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">JSON</text>
+  <text x="462" y="350" text-anchor="middle" font-size="9" fill="#475569">JWT +</text>
+  <text x="462" y="361" text-anchor="middle" font-size="9" fill="#475569">tenant_id</text>
+
+  <!-- Container 2: Backend API Modular -->
+  <rect x="500" y="212" width="565" height="278" rx="4" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.6"/>
+  <rect x="500" y="212" width="565" height="42" rx="3" fill="#1e3a5f"/>
+  <text x="782" y="230" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">Backend API Modular [Container]</text>
+  <text x="782" y="245" text-anchor="middle" font-size="10.2" fill="#cbd5e1">Node.js (Express/NestJS) o Java (Spring Boot) · Arquitectura Modular por Estrategias</text>
+
+  <!-- Internal modules in Backend (2 columns) -->
+  <g font-size="10" fill="#0f172a">
+    <!-- Left column -->
+    <rect x="514" y="264" width="262" height="58" rx="3" fill="#f1f5f9" stroke="#94a3b8"/>
+    <text x="522" y="280" font-weight="700">TenantContext &amp; Core Services [Core]</text>
+    <text x="522" y="295" fill="#334155">Middleware tenant_id (MultiNegocio) + Auth JWT</text>
+    <text x="522" y="310" fill="#334155">Reservas · Catálogo · Calendario · Clientes · Panel</text>
+
+    <rect x="514" y="330" width="262" height="68" rx="3" fill="#ffffff" stroke="#64748b"/>
+    <text x="522" y="346" font-weight="700">BookingEngine [VP1 — Patrón Strategy + DI]</text>
+    <text x="522" y="361" fill="#334155">Interfaz IReservaStrategy resuelve en runtime:</text>
+    <text x="522" y="376" fill="#334155">• CitaIndividualStrategy • ReservaMesaStrategy</text>
+    <text x="522" y="390" fill="#334155">• CupoGrupalStrategy (aforo máximo)</text>
+
+    <rect x="514" y="406" width="262" height="72" rx="3" fill="#ffffff" stroke="#64748b"/>
+    <text x="522" y="422" font-weight="700">ReminderDispatcher [VP3 — Patrón Adapter]</text>
+    <text x="522" y="437" fill="#334155">Interfaz INotificationAdapter:</text>
+    <text x="522" y="452" fill="#334155">• InAppAdapter (AlertaEnSistema)</text>
+    <text x="522" y="466" fill="#334155">• EmailAdapter (SMTP) · IcsGeneratorAdapter (.ics)</text>
+
+    <!-- Right column -->
+    <rect x="788" y="264" width="263" height="68" rx="3" fill="#ffffff" stroke="#64748b"/>
+    <text x="796" y="280" font-weight="700">Payments &amp; PDF Service [VP4 — Modular]</text>
+    <text x="796" y="295" fill="#334155">• RegistroPagoService (estados de cobro)</text>
+    <text x="796" y="310" fill="#334155">• ComprobantePdfGenerator (requiere pago, CTC-1)</text>
+    <text x="796" y="324" fill="#334155">• PlanMembresiaService (requiere cuenta, CTC-2)</text>
+
+    <rect x="788" y="340" width="263" height="138" rx="3" fill="#ffffff" stroke="#64748b"/>
+    <text x="796" y="356" font-weight="700">VerticalModules Host [VP6 — Feature Toggles]</text>
+    <text x="796" y="372" fill="#334155">Cargador modular controlado por configuración:</text>
+    <text x="796" y="388" fill="#334155">• ControlRolesGuard (exigido si MultiSede, CTC-3)</text>
+    <text x="796" y="404" fill="#334155">• MultiSedeFilter (filtrado por sucursal)</text>
+    <text x="796" y="420" fill="#334155">• QrCheckInService (validación de asistencia QR)</text>
+    <text x="796" y="436" fill="#334155">• CuponService (excluido si FichaBasica, CTC-6)</text>
+    <text x="796" y="452" fill="#334155">• FichaBasicaService (solo CitaIndividual, CTC-4)</text>
+    <text x="796" y="468" fill="#334155">• CartaQrService (solo ReservaMesa, CTC-5)</text>
+  </g>
+
+  <!-- Container 3: Relational DB -->
+  <rect x="190" y="518" width="535" height="90" rx="4" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.6"/>
+  <rect x="190" y="518" width="535" height="34" rx="3" fill="#475569"/>
+  <text x="457" y="539" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Base de Datos Relacional [Container: PostgreSQL / MySQL]</text>
+  <text x="457" y="569" text-anchor="middle" font-size="10.2" fill="#1e293b">Esquema compartido con aislamiento lógico por columna tenant_id · Tabla tenant_features (.config activo)</text>
+  <text x="457" y="586" text-anchor="middle" font-size="10" fill="#475569">Núcleo: negocios, usuarios, clientes, servicios, horarios, reservas, pagos</text>
+  <text x="457" y="600" text-anchor="middle" font-size="10" fill="#475569">Extensiones VP4/VP6: sedes, membresias, cupones, fichas_atencion, mesas_carta_qr</text>
+
+  <!-- Arrow Backend -> DB -->
+  <path d="M 650 490 L 650 513" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="692" y="506" font-size="9.5" font-weight="600" fill="#334155">SQL / ORM (Prisma / JPA)</text>
+
+  <!-- External System: SMTP & Client Export -->
+  <rect x="780" y="532" width="275" height="72" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="1.3"/>
+  <text x="917" y="553" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">Servidor SMTP [External System]</text>
+  <text x="917" y="570" text-anchor="middle" font-size="10" fill="#334155">Envío de confirmaciones obligatorias (Core)</text>
+  <text x="917" y="585" text-anchor="middle" font-size="10" fill="#334155">y recordatorios programados (VP3)</text>
+
+  <!-- Arrow Backend -> SMTP -->
+  <line x1="917" y1="490" x2="917" y2="527" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="926" y="512" font-size="9.5" font-weight="600" fill="#334155">SMTP / TLS</text>
+
+  <!-- Bottom Variation Mechanisms Summary Box -->
+  <rect x="35" y="638" width="1050" height="136" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="52" y="658" font-size="11.5" font-weight="700" fill="#0f172a">Resumen de Mecanismos de Variación y Momento de Enlace (Binding Time)</text>
+  <line x1="52" y1="665" x2="1068" y2="665" stroke="#cbd5e1"/>
+  <g font-size="10.2" fill="#1e293b">
+    <text x="52" y="685"><tspan font-weight="700">VP1 (ModoReserva):</tspan> Strategy + DI en Backend · Enlace en ejecución por tenant</text>
+    <text x="52" y="704"><tspan font-weight="700">VP2 (AccesoCliente):</tspan> Feature Flags + Route Guards en SPA · Enlace en ejecución</text>
+    <text x="52" y="723"><tspan font-weight="700">VP3 (Recordatorios):</tspan> Patrón Adapter (InApp / SMTP / .ics) · Enlace en ejecución</text>
+    <text x="52" y="742"><tspan font-weight="700">VP4 (PagosYComprobantes):</tspan> Servicios modulares + Generador PDF · Config. / ejecución (CTC-1, CTC-2)</text>
+
+    <text x="580" y="685"><tspan font-weight="700">VP5 (AparienciaMarca):</tspan> CSS Variables + assets por tenant_id · Runtime</text>
+    <text x="580" y="704"><tspan font-weight="700">VP6 (ModulosExtra):</tspan> Feature Toggles + exclusión condicional (CTC-3..CTC-6)</text>
+    <text x="580" y="723"><tspan font-weight="700">Aislamiento Multi-Tenant:</tspan> Columna tenant_id indexada en BD relacional</text>
+    <text x="580" y="742"><tspan font-weight="700">Viabilidad (3 devs):</tspan> Sin microservicios, Redis ni APIs externas de pago</text>
+  </g>
+</svg>
